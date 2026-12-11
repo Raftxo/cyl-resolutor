@@ -1,0 +1,38 @@
+* { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+body { background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; justify-content: center; }
+.container { max-width: 650px; width: 100%; text-align: center; }
+h1 { margin-bottom: 5px; color: #38bdf8; }
+.estado { font-size: 0.9rem; color: #94a3b8; margin-bottom: 20px; }
+
+.selector-diccionario { text-align: left; margin: 0 auto 20px; }
+.selector-diccionario label { display: block; margin-bottom: 6px; font-weight: 600; }
+.selector-diccionario select {
+  width: 100%; padding: 10px; border: 1px solid #334155; border-radius: 8px;
+  background: #1e293b; color: #f8fafc; font-size: 1rem;
+}
+.nota-diccionario { margin: 6px 0 0; color: #94a3b8; font-size: 0.8rem; }
+
+.panel-letras { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-bottom: 20px; }
+.casilla {
+  width: 100%; aspect-ratio: 1; text-align: center; font-size: 1.5rem; font-weight: bold;
+  text-transform: uppercase; border: 2px solid #334155; border-radius: 8px;
+  background: #1e293b; color: #fff; outline: none;
+}
+.casilla:focus { border-color: #38bdf8; background: #0f172a; }
+
+.acciones { display: flex; gap: 10px; justify-content: center; margin-bottom: 25px; }
+button {
+  padding: 10px 20px; font-size: 1rem; font-weight: 600; border: none; border-radius: 8px;
+  cursor: pointer; background: #0284c7; color: white;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secundario { background: #334155; }
+
+.grupo-longitud { background: #1e293b; border-radius: 10px; padding: 15px; margin-bottom: 15px; text-align: left; }
+.grupo-longitud h2 { margin: 0 0 10px 0; font-size: 1.1rem; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 5px; }
+.lista-palabras { display: flex; flex-wrap: wrap; gap: 8px; }
+.palabra { background: #0f172a; padding: 5px 10px; border-radius: 6px; font-weight: 600; letter-spacing: 0.5px; }
+
+@media (max-width: 500px) {
+  .panel-letras { grid-template-columns: repeat(5, 1fr); }
+}

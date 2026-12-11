@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resolutor de Letras (10)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Resolutor de Letras (10)</h1>
+    <p id="estado" class="estado">Cargando diccionario...</p>
+
+    <div class="selector-diccionario">
+      <label for="selector-diccionario">Diccionario</label>
+      <select id="selector-diccionario">
+        <option value="diccionario-rla-es.txt" selected>RLA-ES (recomendado)</option>
+        <option value="diccionario.txt">Clásico (Scrabble, local)</option>
+        <option value="0_palabras_todas.txt">RAE raspado (solo pruebas locales)</option>
+      </select>
+      <p class="nota-diccionario">Clásico y RAE requieren archivos locales que no se distribuyen con el proyecto.</p>
+    </div>
+
+    <div class="panel-letras" id="panel">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+      <input type="text" maxlength="1" class="casilla" autocomplete="off">
+    </div>
+
+    <div class="acciones">
+      <button id="btn-buscar" disabled>Buscar palabras</button>
+      <button id="btn-limpiar" class="secundario">Limpiar</button>
+    </div>
+    <p class="nota-busqueda">Introduce las 10 letras para buscar soluciones de 5 a 10 letras.</p>
+
+    <section id="resultados" class="resultados"></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
