@@ -8,6 +8,7 @@ const contResultados = document.getElementById('resultados');
 const selectorDiccionario = document.getElementById('selector-diccionario');
 
 const longitudMinima = 5;
+const sufijosEncliticos = ['ME', 'TE', 'SE', 'NOS', 'OS', 'LO', 'LA', 'LOS', 'LAS', 'LE', 'LES'];
 
 // Quita tildes/diéresis pero protege la Ñ
 function normalizar(texto) {
@@ -24,38 +25,47 @@ function actualizarEstadoBusqueda() {
   btnBuscar.disabled = diccionario.length === 0 || !letrasCompletas;
 }
 
+function posibleEnclitico(palabra) {
+  return sufijosEncliticos.some(sufijo => palabra.endsWith(sufijo));
+}
+
 // 1. Cargar el diccionario seleccionado
 let cargaDiccionario = 0;
 
 async function cargarDiccionario() {
   const solicitud = ++cargaDiccionario;
   const archivo = selectorDiccionario.value;
+  const archivoComplementario = selectorDiccionario.selectedOptions[0].dataset.complemento;
   diccionario = [];
   btnBuscar.disabled = true;
   contResultados.innerHTML = '';
   estado.textContent = `Cargando ${selectorDiccionario.selectedOptions[0].textContent}...`;
 
   try {
-    const respuesta = await fetch(archivo);
-    if (!respuesta.ok) {
-      throw new Error(`HTTP ${respuesta.status}`);
-    }
-
-    const texto = await respuesta.text();
+    const archivos = [archivo, archivoComplementario].filter(Boolean);
+    const textos = await Promise.all(archivos.map(async ruta => {
+      const respuesta = await fetch(ruta);
+      if (!respuesta.ok) {
+        throw new Error(`${ruta}: HTTP ${respuesta.status}`);
+      }
+      return respuesta.text();
+    }));
     if (solicitud !== cargaDiccionario) return;
 
     const palabrasUnicas = new Set();
-    for (const linea of texto.split(/\r?\n/)) {
-      const palabra = linea.trim().toUpperCase();
-      const base = normalizar(palabra);
-      if (
-        base.length >= longitudMinima &&
-        base.length <= 10 &&
-        /^[A-ZÑ]+$/.test(base) &&
-        !palabrasUnicas.has(palabra)
-      ) {
-        palabrasUnicas.add(palabra);
-        diccionario.push({ orig: palabra, base });
+    for (const texto of textos) {
+      for (const linea of texto.split(/\r?\n/)) {
+        const palabra = linea.trim().toUpperCase();
+        const base = normalizar(palabra);
+        if (
+          base.length >= longitudMinima &&
+          base.length <= 10 &&
+          /^[A-ZÑ]+$/.test(base) &&
+          !palabrasUnicas.has(palabra)
+        ) {
+          palabrasUnicas.add(palabra);
+          diccionario.push({ orig: palabra, base });
+        }
       }
     }
 
@@ -67,8 +77,8 @@ async function cargarDiccionario() {
     actualizarEstadoBusqueda();
   } catch (error) {
     if (solicitud !== cargaDiccionario) return;
-    console.error(`Error al cargar ${archivo}:`, error);
-    estado.textContent = `No se pudo cargar ${archivo}: ${error.message}. Usa un servidor local y comprueba que el archivo exista.`;
+    console.error('Error al cargar los diccionarios:', error);
+    estado.textContent = `No se pudo cargar el diccionario: ${error.message}. Usa un servidor local y comprueba que los archivos existan.`;
   }
 }
 
@@ -149,6 +159,14 @@ function mostrarResultados(palabras) {
     return;
   }
 
+  if (palabras.some(posibleEnclitico)) {
+    const aviso = document.createElement('p');
+    aviso.id = 'aviso-encliticos';
+    aviso.className = 'nota-encliticos';
+    aviso.textContent = '* Marca orientativa: algunas palabras solo coinciden por su terminación. Si llevan un pronombre enclítico, solo son válidas las formas de verbos pronominales reflexivos.';
+    contResultados.appendChild(aviso);
+  }
+
   const grupos = {};
   palabras.forEach(p => {
     const len = p.length;
@@ -170,6 +188,15 @@ function mostrarResultados(palabras) {
       const elementoPalabra = document.createElement('span');
       elementoPalabra.className = 'palabra';
       elementoPalabra.textContent = palabra;
+      if (posibleEnclitico(palabra)) {
+        elementoPalabra.title = 'Solo válida si es un verbo pronominal reflexivo.';
+        elementoPalabra.setAttribute('aria-describedby', 'aviso-encliticos');
+        const marca = document.createElement('sup');
+        marca.className = 'marca-enclitico';
+        marca.setAttribute('aria-hidden', 'true');
+        marca.textContent = '*';
+        elementoPalabra.appendChild(marca);
+      }
       listaPalabras.appendChild(elementoPalabra);
     });
     div.append(titulo, listaPalabras);

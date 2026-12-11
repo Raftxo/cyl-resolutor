@@ -32,6 +32,8 @@ button.secundario { background: #334155; }
 .grupo-longitud h2 { margin: 0 0 10px 0; font-size: 1.1rem; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 5px; }
 .lista-palabras { display: flex; flex-wrap: wrap; gap: 8px; }
 .palabra { background: #0f172a; padding: 5px 10px; border-radius: 6px; font-weight: 600; letter-spacing: 0.5px; }
+.marca-enclitico { margin-left: 2px; color: #fbbf24; font-size: 0.75em; }
+.nota-encliticos { margin: 0 0 12px; color: #cbd5e1; font-size: 0.85rem; text-align: left; }
 
 @media (max-width: 500px) {
   .panel-letras { grid-template-columns: repeat(5, 1fr); }

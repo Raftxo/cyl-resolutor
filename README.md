@@ -9,6 +9,12 @@ Introduce las 10 letras del juego. Los resultados incluyen palabras de 5 a 10
 letras y se muestran de mayor a menor longitud. Las tildes no afectan a la
 búsqueda; la `Ñ` se considera distinta de la `N`.
 
+Las palabras terminadas en `-me`, `-te`, `-se`, `-nos`, `-os`, `-lo`, `-la`,
+`-los`, `-las`, `-le` o `-les` se marcan con un asterisco. La marca solo señala
+una terminación posible y puede incluir coincidencias casuales. Si la palabra
+lleva un pronombre enclítico, solo son válidas las formas de verbos pronominales
+reflexivos.
+
 La aplicación es estática y se ejecuta en el navegador. Para cargar los
 diccionarios, inicia un servidor local desde esta carpeta, por ejemplo:
 
@@ -29,6 +35,10 @@ El selector ofrece tres fuentes:
   formas flexionadas, tildes, diéresis y `Ñ`. Se distribuye bajo MPL 1.1 o
   posterior; la atribución y el texto de la licencia están en
   [`licenses/rla-es/`](licenses/rla-es/).
+  También carga `formas-adicionales-cyl.txt`, un complemento mantenido por
+  este proyecto para formas pronominales ausentes de la lista base. Incluye
+  `ÁTESE` (imperativo reflexivo de usted de `atarse`) y otras formas verbales
+  con enclítico.
 - **Clásico (Scrabble)** carga `diccionario.txt` si está presente localmente.
   El archivo no se incluye en este repositorio porque su fuente no declara
   condiciones de redistribución.
